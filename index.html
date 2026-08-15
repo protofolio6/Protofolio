@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmoud Gamal Ghanim — Full-Stack Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090F;
+    --bg-elev:#0D1220;
+    --card:#111827;
+    --card-hi:#161F35;
+    --line:rgba(233,236,244,.09);
+    --line-soft:rgba(233,236,244,.05);
+    --text:#ECEFF6;
+    --text-dim:#8D96AC;
+    --blue:#4C86E0;
+    --gold:#F2B705;
+    --gold-glow:rgba(242,183,5,.35);
+    --green:#39D98A;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  ::selection{background:var(--gold); color:#07090F;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Tajawal','Inter',sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  body.lang-en{font-family:'Inter','Tajawal',sans-serif;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  h1,h2,h3{font-family:'Cairo','Space Grotesk',sans-serif; font-weight:800; line-height:1.25;}
+  body.lang-en h1, body.lang-en h2, body.lang-en h3{font-family:'Space Grotesk','Cairo',sans-serif; font-weight:700;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  img{max-width:100%; display:block;}
+
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+  .glow-orb{
+    position:fixed; z-index:0; pointer-events:none; border-radius:50%;
+    filter:blur(90px); opacity:.18;
+  }
+  .glow-orb.gold{width:440px; height:440px; background:var(--gold); top:-140px; inset-inline-end:-100px;}
+  .glow-orb.blue{width:400px; height:400px; background:var(--blue); top:70vh; inset-inline-start:-140px;}
+
+  #scrollbar{
+    position:fixed; top:0; inset-inline-start:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--blue), var(--gold));
+    box-shadow:0 0 12px var(--gold-glow);
+    z-index:100; transition:width .08s linear;
+  }
+
+  nav{
+    position:sticky; top:0; z-index:60;
+    background:rgba(7,9,15,.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:66px;}
+  .logo{font-family:'Cairo','Space Grotesk',sans-serif; font-weight:800; font-size:1.1rem;}
+  .logo span{color:var(--gold);}
+  .lang-toggle{
+    display:flex; gap:2px; border:1px solid var(--line); border-radius:999px; padding:3px;
+    font-family:'IBM Plex Mono',monospace; font-size:.76rem;
+  }
+  .lang-toggle button{
+    border:none; background:none; color:var(--text-dim); padding:6px 14px; border-radius:999px; cursor:pointer;
+    transition:.2s;
+  }
+  .lang-toggle button.active{background:var(--gold); color:#07090F; font-weight:600;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.05s;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.12s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.19s;}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.26s;}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.33s;}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:.4s;}
+  .reveal-stagger.in > *:nth-child(7){transition-delay:.47s;}
+  @media(prefers-reduced-motion:reduce){
+    .reveal, .reveal-stagger > *{opacity:1 !important; transform:none !important; transition:none !important;}
+  }
+
+  .hero{position:relative; z-index:1; padding:84px 0 60px;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr; gap:44px;}}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:.75rem; color:var(--gold);
+    border:1px solid rgba(242,183,5,.3); background:rgba(242,183,5,.07);
+    padding:7px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:'●'; color:var(--green); font-size:.6rem; animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  .hero h1{font-size:2.7rem; margin-bottom:16px;}
+  .hero h1 .accent{color:var(--blue);}
+  .hero p.lead{color:var(--text-dim); font-size:1.08rem; max-width:54ch; margin-bottom:20px;}
+  .hero p.name{font-family:'IBM Plex Mono',monospace; font-size:.85rem; color:var(--text-dim); margin-bottom:28px;}
+  .hero p.name b{color:var(--text); font-weight:600;}
+
+  .stat-row{display:flex; gap:30px; margin-bottom:30px; flex-wrap:wrap;}
+  .stat-row .stat b{display:block; font-family:'Cairo','Space Grotesk',sans-serif; font-size:1.6rem; color:var(--gold);}
+  .stat-row .stat span{font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--text-dim);}
+
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    position:relative; overflow:hidden;
+    padding:13px 24px; border-radius:10px; font-weight:600; font-size:.9rem;
+    display:inline-flex; align-items:center; gap:8px; transition:.2s; border:1px solid transparent;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--gold); color:#07090F;}
+  .btn-primary:hover{filter:brightness(1.08); transform:translateY(-2px); box-shadow:0 8px 24px -6px var(--gold-glow);}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--blue); color:var(--blue); transform:translateY(-2px);}
+  .ripple{position:absolute; border-radius:50%; background:rgba(255,255,255,.35); transform:scale(0); animation:rip .55s ease-out; pointer-events:none;}
+  @keyframes rip{to{transform:scale(3.2); opacity:0;}}
+
+  .phone{
+    position:relative; width:250px; height:510px; margin-inline-start:auto;
+    background:#04050A; border-radius:36px; border:2px solid #232d42;
+    box-shadow:0 0 0 6px #0e1420, 0 30px 70px -20px rgba(0,0,0,.75), 0 0 50px -10px rgba(242,183,5,.1);
+    padding:18px 13px; overflow:hidden;
+  }
+  @media(max-width:860px){.phone{margin-inline:auto;}}
+  .phone::before{
+    content:''; position:absolute; top:9px; left:50%; transform:translateX(-50%);
+    width:64px; height:6px; border-radius:4px; background:#1c2436;
+  }
+  .term{
+    margin-top:20px; height:calc(100% - 28px);
+    background:linear-gradient(180deg,#0B1220,#060A12);
+    border-radius:16px; border:1px solid var(--line);
+    padding:15px 13px; font-family:'IBM Plex Mono',monospace; font-size:.66rem; color:#9fb4d6;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .term .dots{display:flex; gap:5px; margin-bottom:5px;}
+  .term .dots span{width:8px; height:8px; border-radius:50%; background:#2a3247;}
+  .term-line{opacity:0; animation:reveal .5s forwards;}
+  .term-line .p{color:var(--green);}
+  .term-line .g{color:var(--gold);}
+  .term-line .b{color:var(--blue);}
+  .cursor{display:inline-block; width:6px; height:12px; background:var(--gold); animation:blink 1s step-end infinite; vertical-align:middle;}
+  @keyframes reveal{to{opacity:1;}}
+  @keyframes blink{50%{opacity:0;}}
+
+  section{position:relative; z-index:1; padding:60px 0;}
+  .section-head{margin-bottom:34px;}
+  .section-head .tag{font-family:'IBM Plex Mono',monospace; font-size:.75rem; color:var(--blue); display:block; margin-bottom:8px;}
+  .section-head h2{font-size:1.65rem;}
+  .section-head p{color:var(--text-dim); margin-top:8px; max-width:60ch;}
+
+  .skills-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px;}
+  .pill{
+    font-family:'IBM Plex Mono',monospace; font-size:.8rem;
+    border:1px solid var(--line); background:var(--card);
+    padding:9px 16px; border-radius:10px; color:var(--text-dim);
+    transition:.2s;
+  }
+  .pill:hover{border-color:var(--blue); color:var(--text);}
+
+  .meters{display:grid; grid-template-columns:1fr 1fr; gap:22px 40px;}
+  @media(max-width:640px){.meters{grid-template-columns:1fr;}}
+  .meter-label{display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:.78rem; margin-bottom:8px; color:var(--text-dim);}
+  .meter-label b{color:var(--text); font-weight:500;}
+  .meter-track{height:7px; border-radius:99px; background:var(--card); overflow:hidden; border:1px solid var(--line);}
+  .meter-fill{height:100%; border-radius:99px; width:0%; background:linear-gradient(90deg, var(--blue), var(--gold)); box-shadow:0 0 10px var(--gold-glow); transition:width 1.4s cubic-bezier(.16,1,.3,1);}
+
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media(max-width:820px){.services-grid{grid-template-columns:1fr;}}
+  .svc-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; transition:.25s;}
+  .svc-card:hover{border-color:rgba(242,183,5,.4); transform:translateY(-3px); box-shadow:0 12px 30px -12px rgba(0,0,0,.5);}
+  .svc-icon{width:42px; height:42px; border-radius:10px; background:rgba(76,134,224,.12); display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom:14px;}
+  .svc-card h3{font-size:1.02rem; margin-bottom:8px;}
+  .svc-card p{color:var(--text-dim); font-size:.9rem;}
+
+  .projects-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-bottom:20px;}
+  @media(max-width:820px){.projects-grid{grid-template-columns:1fr;}}
+  .proj-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:.25s;}
+  .proj-card:hover{border-color:rgba(76,134,224,.4); transform:translateY(-3px); box-shadow:0 16px 36px -14px rgba(0,0,0,.55);}
+
+  .browser-chrome{
+    background:#0C1220; border-bottom:1px solid var(--line);
+    padding:9px 12px; display:flex; align-items:center; gap:8px;
+  }
+  .browser-chrome .traffic{display:flex; gap:5px;}
+  .browser-chrome .traffic span{width:8px; height:8px; border-radius:50%; background:#2a3247;}
+  .browser-chrome .url{
+    flex:1; font-family:'IBM Plex Mono',monospace; font-size:.66rem; color:var(--text-dim);
+    background:#080B14; border-radius:6px; padding:4px 10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    text-align:center;
+  }
+  .live-dot{display:inline-flex; align-items:center; gap:4px; font-family:'IBM Plex Mono',monospace; font-size:.62rem; color:var(--green);}
+  .live-dot::before{content:''; width:5px; height:5px; border-radius:50%; background:var(--green); animation:pulse 1.6s infinite;}
+
+  .frame-window{position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; background:#05070C;}
+  .frame-window iframe{
+    position:absolute; top:0; left:0; border:none;
+    width:250%; height:250%;
+    transform:scale(.4); transform-origin:top left;
+    pointer-events:none;
+  }
+  .frame-overlay{
+    position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center;
+    background:linear-gradient(180deg, transparent 55%, rgba(5,7,12,.9));
+    opacity:0; transition:opacity .25s;
+  }
+  .proj-card:hover .frame-overlay{opacity:1;}
+  .frame-overlay a{
+    margin-bottom:14px;
+    font-family:'IBM Plex Mono',monospace; font-size:.76rem; font-weight:600;
+    background:var(--gold); color:#07090F; padding:9px 18px; border-radius:8px;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  .proj-body{padding:20px 22px 22px;}
+  .proj-body .card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; gap:10px;}
+  .proj-body h3{font-size:1.05rem;}
+  .proj-body p{color:var(--text-dim); font-size:.88rem; margin-bottom:14px;}
+  .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .tags span{
+    font-family:'IBM Plex Mono',monospace; font-size:.67rem; color:var(--blue);
+    background:rgba(76,134,224,.09); padding:3px 9px; border-radius:6px;
+  }
+
+  .private-strip{
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+    background:var(--card); border:1px dashed var(--line); border-radius:var(--radius); padding:22px 26px;
+  }
+  .private-strip .l{display:flex; align-items:center; gap:14px;}
+  .private-strip .lock{width:38px; height:38px; border-radius:10px; background:rgba(242,183,5,.1); display:flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0;}
+  .private-strip h3{font-size:.98rem; margin-bottom:3px;}
+  .private-strip p{color:var(--text-dim); font-size:.86rem;}
+
+  .contact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; display:flex; align-items:center; gap:14px; transition:.2s;
+  }
+  .contact-card:hover{border-color:rgba(242,183,5,.4); transform:translateY(-2px);}
+  .contact-icon{width:40px; height:40px; border-radius:10px; background:rgba(242,183,5,.1); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0;}
+  .contact-card .lbl{font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--text-dim); margin-bottom:3px;}
+  .contact-card .val{font-weight:600; font-size:.92rem; word-break:break-all;}
+
+  footer{border-top:1px solid var(--line); padding:36px 0; position:relative; z-index:1;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .links{display:flex; gap:20px; font-size:.86rem; color:var(--text-dim);}
+  footer .links a:hover{color:var(--gold);}
+  .fine{font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--text-dim);}
+</style>
+</head>
+<body>
+<div id="scrollbar"></div>
+<div class="bg-grid"></div>
+<div class="glow-orb gold"></div>
+<div class="glow-orb blue"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Mahmoud<span>.</span>Ghanim</div>
+    <div class="lang-toggle">
+      <button id="btn-ar" class="active" onclick="setLang('ar')">AR</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="eyebrow" data-i18n="eyebrow"></div>
+      <h1 data-i18n="heroTitle"></h1>
+      <p class="lead" data-i18n="heroLead"></p>
+      <p class="name mono" data-i18n="heroName"></p>
+      <div class="stat-row">
+        <div class="stat"><b>6</b><span data-i18n="statPlatforms"></span></div>
+        <div class="stat"><b>4+</b><span data-i18n="statYears"></span></div>
+        <div class="stat"><b>100%</b><span data-i18n="statShip"></span></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects" data-i18n="ctaProjects"></a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="ctaContact"></a>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="term">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="term-line" style="animation-delay:.2s">$ <span class="b">whoami</span></div>
+        <div class="term-line" style="animation-delay:.9s">mahmoud gamal ghanim</div>
+        <div class="term-line" style="animation-delay:1.6s">full-stack developer</div>
+        <div class="term-line" style="animation-delay:2.3s">$ <span class="b">ls</span> platforms/</div>
+        <div class="term-line" style="animation-delay:3s">nafura · rawasekh · examhub</div>
+        <div class="term-line" style="animation-delay:3.6s">nexload · lims · physics</div>
+        <div class="term-line" style="animation-delay:4.3s">$ <span class="b">deploy</span> --all</div>
+        <div class="term-line" style="animation-delay:5s"><span class="p">✓ 6 platforms live</span></div>
+        <div class="term-line" style="animation-delay:5.6s">$ <span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="skillsTag"></span>
+      <h2 data-i18n="skillsTitle"></h2>
+    </div>
+    <div class="skills-row reveal-stagger">
+      <div class="pill">Python</div>
+      <div class="pill">Android Development</div>
+      <div class="pill">Firebase (Auth · Firestore)</div>
+      <div class="pill">Flask</div>
+      <div class="pill">API Integrations</div>
+      <div class="pill">Agora RTC</div>
+      <div class="pill">Admin Panel Systems</div>
+      <div class="pill">GitHub Pages Deployment</div>
+    </div>
+    <div class="meters reveal">
+      <div class="meter-row">
+        <div class="meter-label"><b>Python</b><span>4+ <span data-i18n="years"></span></span></div>
+        <div class="meter-track"><div class="meter-fill" data-w="92"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-label"><b>Firebase</b><span data-i18n="lvlAdvanced"></span></div>
+        <div class="meter-track"><div class="meter-fill" data-w="90"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-label"><b data-i18n="mFrontend"></b><span data-i18n="lvlAdvanced"></span></div>
+        <div class="meter-track"><div class="meter-fill" data-w="85"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-label"><b>Android</b><span data-i18n="lvlSolid"></span></div>
+        <div class="meter-track"><div class="meter-fill" data-w="75"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-label"><b>Flask</b><span data-i18n="lvlSolid"></span></div>
+        <div class="meter-track"><div class="meter-fill" data-w="78"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-label"><b data-i18n="mAdmin"></b><span data-i18n="lvlAdvanced"></span></div>
+        <div class="meter-track"><div class="meter-fill" data-w="88"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="servicesTag"></span>
+      <h2 data-i18n="servicesTitle"></h2>
+    </div>
+    <div class="services-grid reveal-stagger">
+      <div class="svc-card">
+        <div class="svc-icon">💻</div>
+        <h3 data-i18n="svc1Title"></h3>
+        <p data-i18n="svc1Desc"></p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🛡️</div>
+        <h3 data-i18n="svc2Title"></h3>
+        <p data-i18n="svc2Desc"></p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🎧</div>
+        <h3 data-i18n="svc3Title"></h3>
+        <p data-i18n="svc3Desc"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="projectsTag"></span>
+      <h2 data-i18n="projectsTitle"></h2>
+      <p data-i18n="projectsSub"></p>
+    </div>
+
+    <div class="projects-grid reveal-stagger">
+
+      <div class="proj-card">
+        <div class="browser-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="url">aldoneszu.github.io/English_cours</div>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="frame-window">
+          <iframe src="https://aldoneszu.github.io/English_cours/" loading="lazy" title="Nafura"></iframe>
+          <div class="frame-overlay">
+            <a href="https://aldoneszu.github.io/English_cours/#landingPage" target="_blank" rel="noopener" data-i18n="openFull"></a>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="card-top"><h3>نافورة · Nafura</h3></div>
+          <p data-i18n="descNafura"></p>
+          <div class="tags"><span>Firebase</span><span>Auth System</span><span>Admin Panel</span><span>WhatsApp API</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="browser-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="url">rawasekhacademy1.github.io</div>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="frame-window">
+          <iframe src="https://rawasekhacademy1.github.io/Islamic-sciences/" loading="lazy" title="Rawasekh Academy"></iframe>
+          <div class="frame-overlay">
+            <a href="https://rawasekhacademy1.github.io/Islamic-sciences/" target="_blank" rel="noopener" data-i18n="openFull"></a>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="card-top"><h3>رواسخ أكاديمية</h3></div>
+          <p data-i18n="descRawasekh"></p>
+          <div class="tags"><span>Firebase</span><span>Agora RTC</span><span>Cloudinary</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="browser-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="url">aldoneszu.github.io/System-lamp</div>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="frame-window">
+          <iframe src="https://aldoneszu.github.io/System-lamp/" loading="lazy" title="EliteLIMS"></iframe>
+          <div class="frame-overlay">
+            <a href="https://aldoneszu.github.io/System-lamp/" target="_blank" rel="noopener" data-i18n="openFull"></a>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="card-top"><h3>EliteLIMS</h3></div>
+          <p data-i18n="descLis"></p>
+          <div class="tags"><span>Firebase Auth</span><span>Firestore</span><span>Multi-role Access</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="browser-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="url">aldoneszu.github.io/Nexload1</div>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="frame-window">
+          <iframe src="https://aldoneszu.github.io/Nexload1/" loading="lazy" title="NexLoad"></iframe>
+          <div class="frame-overlay">
+            <a href="https://aldoneszu.github.io/Nexload1/" target="_blank" rel="noopener" data-i18n="openFull"></a>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="card-top"><h3>NexLoad</h3></div>
+          <p data-i18n="descNexload"></p>
+          <div class="tags"><span>Flask</span><span>1000+ Sites</span><span>Telegram Bot</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="browser-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="url">aldoneszu.github.io/Exam</div>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="frame-window">
+          <iframe src="https://aldoneszu.github.io/Exam/" loading="lazy" title="Exam Prep 2026"></iframe>
+          <div class="frame-overlay">
+            <a href="https://aldoneszu.github.io/Exam/" target="_blank" rel="noopener" data-i18n="openFull"></a>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="card-top"><h3 data-i18n="examHubTitle"></h3></div>
+          <p data-i18n="descExamHub"></p>
+          <div class="tags"><span>Interactive Quiz</span><span>Multi-subject</span><span>Self-check</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="browser-chrome">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="url">mahmoudgamalghanim77-dev.github.io/Gb</div>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="frame-window">
+          <iframe src="https://mahmoudgamalghanim77-dev.github.io/Gb/" loading="lazy" title="Physics Review"></iframe>
+          <div class="frame-overlay">
+            <a href="https://mahmoudgamalghanim77-dev.github.io/Gb/" target="_blank" rel="noopener" data-i18n="openFull"></a>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="card-top"><h3 data-i18n="physicsTitle"></h3></div>
+          <p data-i18n="descPhysics"></p>
+          <div class="tags"><span>Progress Tracking</span><span>Flashcards</span><span>Local Storage</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="private-strip reveal">
+      <div class="l">
+        <div class="lock">🔒</div>
+        <div>
+          <h3>Starko · TaskPro</h3>
+          <p data-i18n="descStarko"></p>
+        </div>
+      </div>
+      <span class="live-dot mono" style="color:var(--text-dim)" data-i18n="statusPriv"></span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="contactTag"></span>
+      <h2 data-i18n="contactTitle"></h2>
+    </div>
+    <div class="contact-grid reveal-stagger">
+      <a class="contact-card" href="https://wa.me/201013091169" target="_blank" rel="noopener">
+        <div class="contact-icon">💬</div>
+        <div><div class="lbl" data-i18n="lblWhatsapp"></div><div class="val">01013091169</div></div>
+      </a>
+      <a class="contact-card" href="mailto:mgamalghanim@gmail.com">
+        <div class="contact-icon">✉️</div>
+        <div><div class="lbl" data-i18n="lblEmail"></div><div class="val">mgamalghanim@gmail.com</div></div>
+      </a>
+      <a class="contact-card" href="tel:+201013091169">
+        <div class="contact-icon">📞</div>
+        <div><div class="lbl" data-i18n="lblPhone"></div><div class="val mono">+20 101 309 1169</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fine" data-i18n="footerNote"></div>
+    <div class="links">
+      <a href="#projects" data-i18n="footerProjects"></a>
+      <a href="#skills" data-i18n="footerSkills"></a>
+      <a href="#contact" data-i18n="footerContact"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const i18n = {
+  ar: {
+    eyebrow: "متاح للعمل — مشاريع جاهزة على الطلب",
+    heroTitle: 'مطوّر ويب <span class="accent">فول ستاك</span>',
+    heroLead: "بابني وأنشر منصات كاملة — واجهة، باك إند، لوحات تحكم — باستخدام Python وFirebase. المشاريع تحت دي شغالة لايف دلوقتي، جرّبها بنفسك.",
+    heroName: '<b>Mahmoud Gamal Ghanim</b> — مصر',
+    statPlatforms: "منصة شغالة",
+    statYears: "سنين خبرة",
+    statShip: "معدل التسليم",
+    ctaProjects: "شوف المشاريع اللايف",
+    ctaContact: "تواصل معايا",
+    years: "سنين",
+    skillsTag: "المهارات",
+    skillsTitle: "الأدوات اللي بشتغل بيها",
+    mFrontend: "Frontend (HTML/CSS/JS)",
+    mAdmin: "Admin Panels & Systems",
+    lvlAdvanced: "متقدم",
+    lvlSolid: "جيد جدًا",
+    servicesTag: "الخدمات",
+    servicesTitle: "غير التطوير — بقدر أساعد كمان في",
+    svc1Title: "تطوير ويب متكامل",
+    svc1Desc: "من الفكرة للنشر — واجهة، باك إند، قواعد بيانات، ولوحات تحكم إدارية.",
+    svc2Title: "إدارة مجتمعات ومودريشن",
+    svc2Desc: "إدارة سيرفرات وجروبات، وضع قواعد، ومتابعة الأعضاء والمحتوى يوميًا.",
+    svc3Title: "دعم فني ودعم عملاء",
+    svc3Desc: "الرد على استفسارات المستخدمين، حل المشاكل التقنية، ومتابعة التذاكر.",
+    projectsTag: "المشاريع",
+    projectsTitle: "مشاريع لايف — شغالة دلوقتي",
+    projectsSub: "المعاينة اللي تحت مش صورة — ده الموقع نفسه شغال لحظيًا. مرّر عليه أو افتحه كامل.",
+    openFull: "افتح الموقع كامل ↗",
+    descNafura: "منصة متكاملة لتعلم الإنجليزي من Pre-A1 لـ C2 — نظام تسجيل دخول، مستويات وXP وستريك يومي، شات مجتمعي، تفعيل اشتراك بكود عبر واتساب، ولوحة أدمن كاملة لإدارة الأكواد والمستخدمين والبلاغات.",
+    descRawasekh: "منصة تعليمية لحفظ القرآن والدراسات الشرعية — قارئ مصحف بقراءة أوفلاين، نظام شات ومكالمات صوتية عبر Agora، ولوحة تحكم إدارية بسجلات تدقيق.",
+    examHubTitle: "منصة الامتحانات المتوقعة 2026",
+    descExamHub: "منصة مراجعة شاملة لطلبة أولى كلية علوم — كيمياء، إحصاء وميكانيكا، حيوان، فيزياء — بإجابات نموذجية كاملة لكل سؤال، اختيار من متعدد تفاعلي، واختبر نفسك.",
+    physicsTitle: "مراجعة فيزياء تفاعلية",
+    descPhysics: "أداة مذاكرة ذكية لمراجعة الكهربية والمغناطيسية — تحليل نسبة تكرار كل موضوع في امتحانات فعلية، بطاقات حفظ تُقلب، مسائل محلولة خطوة بخطوة، واختبار سريع بتقدم يتحفظ تلقائيًا.",
+    descLis: "نظام إدارة معمل متكامل بأدوار موظفين متعددة، مصادقة وتخزين بيانات عبر Firebase، وتقارير قابلة للطباعة.",
+    descNexload: "أداة تحميل فيديوهات وصوتيات بتدعم أكتر من 1000 موقع (يوتيوب، تيك توك، إنستجرام...)، مع بوت تليجرام ولوحة تحكم إدارية بتتبّع المستخدمين وسجل التحميلات.",
+    descStarko: "منصة توزيع مهام عبر واتساب بصلاحيات وصول حسب الدور، ومبنية على Firebase.",
+    statusPriv: "خاص / عند الطلب",
+    contactTag: "تواصل",
+    contactTitle: "لنشتغل مع بعض",
+    lblWhatsapp: "واتساب",
+    lblEmail: "إيميل",
+    lblPhone: "موبايل",
+    footerNote: "© 2026 Mahmoud Gamal Ghanim — Full-Stack Developer",
+    footerProjects: "المشاريع",
+    footerSkills: "المهارات",
+    footerContact: "تواصل"
+  },
+  en: {
+    eyebrow: "Available for work — ready to start",
+    heroTitle: '<span class="accent">Full-Stack</span> Web Developer',
+    heroLead: "I build and ship complete platforms — front end, back end, admin panels — using Python and Firebase. The projects below are live right now — try them yourself.",
+    heroName: '<b>Mahmoud Gamal Ghanim</b> — Egypt',
+    statPlatforms: "Live platforms",
+    statYears: "Years of experience",
+    statShip: "Ship rate",
+    ctaProjects: "See live projects",
+    ctaContact: "Get in touch",
+    years: "yrs",
+    skillsTag: "Skills",
+    skillsTitle: "Tools I work with",
+    mFrontend: "Frontend (HTML/CSS/JS)",
+    mAdmin: "Admin Panels & Systems",
+    lvlAdvanced: "Advanced",
+    lvlSolid: "Solid",
+    servicesTag: "Services",
+    servicesTitle: "Beyond development, I can also help with",
+    svc1Title: "Full-stack web development",
+    svc1Desc: "From idea to deployment — frontend, backend, databases, and admin dashboards.",
+    svc2Title: "Community management & moderation",
+    svc2Desc: "Running servers and groups, setting rules, and keeping daily watch on members and content.",
+    svc3Title: "Tech & customer support",
+    svc3Desc: "Answering user questions, fixing technical issues, and following up on tickets.",
+    projectsTag: "Projects",
+    projectsTitle: "Live projects — running right now",
+    projectsSub: "The preview below isn't a screenshot — it's the actual site running live. Hover to preview, or open it in full.",
+    openFull: "Open full site ↗",
+    descNafura: "A complete English-learning platform from Pre-A1 to C2 — login system, levels/XP/daily streaks, community chat, WhatsApp-code subscription activation, and a full admin panel for codes, users, and reports.",
+    descRawasekh: "An educational platform for Quran memorization and Islamic studies — offline Mushaf reader, chat and voice calls via Agora, and an admin dashboard with audit logs.",
+    examHubTitle: "2026 Expected Exams Platform",
+    descExamHub: "A full review platform for first-year science students — chemistry, statistics & mechanics, zoology, physics — with complete model answers per question, interactive multiple choice, and self-testing.",
+    physicsTitle: "Interactive Physics Review",
+    descPhysics: "A smart study tool for electromagnetism review — frequency analysis of real past exam topics, flip flashcards, step-by-step solved problems, and a quiz with auto-saved progress.",
+    descLis: "An integrated laboratory management system with multi-role staff access, Firebase-backed auth and data, and printable reports.",
+    descNexload: "A video and audio downloader supporting 1000+ sites (YouTube, TikTok, Instagram...), with a Telegram bot and an admin panel tracking users and download logs.",
+    descStarko: "A WhatsApp-based task distribution platform with role-based access, built on Firebase.",
+    statusPriv: "Private / on request",
+    contactTag: "Contact",
+    contactTitle: "Let's work together",
+    lblWhatsapp: "WhatsApp",
+    lblEmail: "Email",
+    lblPhone: "Phone",
+    footerNote: "© 2026 Mahmoud Gamal Ghanim — Full-Stack Developer",
+    footerProjects: "Projects",
+    footerSkills: "Skills",
+    footerContact: "Contact"
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('lang-en', lang === 'en');
+  document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(i18n[lang][key] !== undefined) el.innerHTML = i18n[lang][key];
+  });
+}
+setLang('ar');
+
+const bar = document.getElementById('scrollbar');
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  bar.style.width = pct + '%';
+});
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      if(e.target.querySelectorAll('.meter-fill').length){
+        e.target.querySelectorAll('.meter-fill').forEach(m=>{
+          m.style.width = m.getAttribute('data-w') + '%';
+        });
+      }
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:.15});
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.btn').forEach(btn=>{
+  btn.addEventListener('click', function(e){
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const rect = this.getBoundingClientRect();
+    r.style.left = (e.clientX - rect.left) + 'px';
+    r.style.top = (e.clientY - rect.top) + 'px';
+    r.style.width = r.style.height = Math.max(rect.width, rect.height) + 'px';
+    this.appendChild(r);
+    setTimeout(()=>r.remove(), 600);
+  });
+});
+</script>
+</body>
+</html>
